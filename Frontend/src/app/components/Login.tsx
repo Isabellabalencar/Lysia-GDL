@@ -8,25 +8,50 @@ interface LoginProps {
 }
 
 export default function Login({ onLogin }: LoginProps) {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
 
-    // Simular delay de autenticação
-    setTimeout(() => {
-      if (username === 'admin' && password === 'admin') {
-        onLogin(username);
+    try {
+      // Fazer requisição para o backend FastAPI
+      const response = await fetch('http://localhost:8000/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: email,
+          senha: password
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        // Login bem-sucedido
+        console.log('✅ Login bem-sucedido:', data.usuario);
+        
+        // Salvar dados do usuário no localStorage
+        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+        
+        // Chamar callback de login com o nome do usuário
+        onLogin(data.usuario.nome);
       } else {
-        setError('Usuário ou senha incorretos');
+        // Login falhou
+        setError(data.message || data.detail || 'Email ou senha incorretos');
         setIsLoading(false);
       }
-    }, 800);
+    } catch (error) {
+      console.error('❌ Erro ao fazer login:', error);
+      setError('Erro ao conectar com o servidor. Verifique se o backend está rodando.');
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -96,20 +121,20 @@ export default function Login({ onLogin }: LoginProps) {
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Username Field */}
+                {/* Email Field */}
                 <div>
-                  <label htmlFor="username" className="block text-sm text-gray-700 mb-2">
-                    Usuário
+                  <label htmlFor="email" className="block text-sm text-gray-700 mb-2">
+                    Email
                   </label>
                   <div className="relative">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                     <input
-                      id="username"
-                      type="text"
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors"
-                      placeholder="Digite seu usuário"
+                      placeholder="Digite seu email"
                       required
                     />
                   </div>
@@ -176,8 +201,8 @@ export default function Login({ onLogin }: LoginProps) {
                   <strong>Credenciais de demonstração:</strong>
                 </p>
                 <div className="space-y-1">
-                  <p className="text-xs text-teal-700">Usuário: <code className="bg-white px-2 py-0.5 rounded">admin</code></p>
-                  <p className="text-xs text-teal-700">Senha: <code className="bg-white px-2 py-0.5 rounded">admin</code></p>
+                  <p className="text-xs text-teal-700">Email: <code className="bg-white px-2 py-0.5 rounded">admin@lysia.com</code></p>
+                  <p className="text-xs text-teal-700">Senha: <code className="bg-white px-2 py-0.5 rounded">admin123</code></p>
                 </div>
               </motion.div>
             </motion.div>

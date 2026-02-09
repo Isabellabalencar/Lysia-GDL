@@ -1,0 +1,48 @@
+# ============================================
+# LYSIA GDL - Backend Dependencies (FastAPI)
+# Sistema de Gestão Hospitalar
+# ============================================
+
+# Framework Web
+fastapi==0.109.0
+# FastAPI - Framework moderno, rápido e com documentação automática
+# Documentação: https://fastapi.tiangolo.com/
+
+uvicorn[standard]==0.27.0
+# Uvicorn - Servidor ASGI para rodar FastAPI
+# [standard] inclui dependências extras para performance
+
+# Validação de Dados
+pydantic==2.5.3
+# Pydantic - Validação automática de dados com type hints
+# Já vem com FastAPI, mas bom especificar versão
+
+# Utilitários
+python-dotenv==1.0.0
+# Carregar variáveis de ambiente do arquivo .env
+
+python-multipart==0.0.6
+# Necessário para receber formulários e arquivos
+
+# Segurança (opcional - para hash de senhas)
+passlib[bcrypt]==1.7.4
+# Hash de senhas com bcrypt (mais seguro que SHA256)
+
+# Banco de Dados
+# SQLite3 já vem incluído com Python (nativo)
+
+# ============================================
+# INSTALAÇÃO
+# ============================================
+#
+# pip install -r requirements.txt
+#
+# ============================================
+# INICIAR SERVIDOR
+# ============================================
+#
+# uvicorn main:app --reload
+# ou
+# python main.py
+#
+# ============================================

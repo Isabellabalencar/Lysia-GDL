@@ -1,0 +1,135 @@
+# ============================================
+# LYSIA GDL - Projeto Completo .gitignore
+# Frontend (React) + Backend (FastAPI)
+# ============================================
+
+# ============================================
+# BACKEND (Python/FastAPI)
+# ============================================
+
+# Banco de Dados
+Backend/database/*.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ============================================
+# FRONTEND (React/Vite)
+# ============================================
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+Frontend/dist/
+Frontend/build/
+*.local
+
+# Vite
+.vite/
+dist-ssr/
+
+# Testing
+coverage/
+.nyc_output/
+
+# ============================================
+# GERAL
+# ============================================
+
+# Variáveis de Ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Backup files
+*.bak
+*.backup
+*.tmp
+*.temp
+
+# Debug
+debug/
+.debug/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ============================================
+# IMPORTANTE:
+# Nunca commite arquivos sensíveis:
+# - Senhas
+# - Tokens
+# - Chaves de API
+# - Banco de dados com dados reais
+# ============================================
